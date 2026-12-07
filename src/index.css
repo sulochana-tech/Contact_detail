@@ -1,0 +1,337 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Plus Jakarta Sans", Arial, sans-serif;
+  background: linear-gradient(135deg, #c7d2fe, #fbcfe8);
+  min-height: 100vh;
+  color: #1f2937;
+}
+
+/* ---------- Main card with two panels ---------- */
+.app {
+  display: flex;
+  max-width: 950px;
+  height: 85vh;
+  margin: 30px auto;
+  background-color: white;
+  border-radius: 20px;
+  box-shadow: 0 20px 50px rgba(79, 70, 229, 0.25);
+  overflow: hidden; /* keeps the corners rounded */
+}
+
+/* ---------- LEFT PANEL ---------- */
+.left {
+  width: 330px;
+  display: flex;
+  flex-direction: column;
+  background-color: #f9fafb;
+  border-right: 1px solid #e5e7eb;
+}
+
+.left-header {
+  padding: 24px 20px;
+  color: white;
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+}
+
+.left-header h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.left-header p {
+  margin: 4px 0 0;
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+.left-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow: hidden;
+  flex: 1;
+}
+
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  overflow-y: auto; /* scroll when the list is long */
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  margin-bottom: 4px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.item:hover {
+  background-color: #eef2ff;
+}
+
+.item.active {
+  background-color: #e0e7ff;
+  border-left: 4px solid #4f46e5;
+}
+
+.item p {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%; /* circle */
+  color: white;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ---------- RIGHT PANEL ---------- */
+.right {
+  flex: 1; /* takes the remaining space */
+  overflow-y: auto;
+}
+
+/* ---------- Details view ---------- */
+.banner {
+  height: 130px;
+  background: linear-gradient(135deg, #6366f1, #ec4899);
+}
+
+.profile {
+  text-align: center;
+  padding: 0 30px 30px;
+}
+
+.big-avatar {
+  width: 110px;
+  height: 110px;
+  margin: -55px auto 12px; /* negative margin pulls it up over the banner */
+  border-radius: 50%;
+  border: 5px solid white;
+  color: white;
+  font-size: 44px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+.profile h2 {
+  margin: 0;
+  font-size: 26px;
+}
+
+.company {
+  margin: 4px 0 16px;
+  color: #6b7280;
+}
+
+/* Call and Email buttons */
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.action {
+  padding: 10px 22px;
+  border-radius: 25px;
+  background-color: #eef2ff;
+  color: #4f46e5;
+  font-weight: bold;
+  text-decoration: none;
+  transition: transform 0.2s;
+}
+
+.action:hover {
+  transform: translateY(-3px); /* lifts up on hover */
+}
+
+/* Info rows */
+.info {
+  text-align: left;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.info-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  margin-bottom: 8px;
+  background-color: #f9fafb;
+  border-radius: 12px;
+}
+
+.info-row span {
+  font-size: 22px;
+}
+
+.info-row small {
+  color: #9ca3af;
+}
+
+.info-row p {
+  margin: 2px 0 0;
+  font-weight: 600;
+}
+
+/* ---------- Form ---------- */
+.form-wrap {
+  padding: 30px;
+}
+
+.form h2 {
+  margin-top: 0;
+  color: #4f46e5;
+}
+
+.form label {
+  display: block;
+  margin: 14px 0 6px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.row {
+  display: flex;
+  gap: 12px;
+}
+
+.row > div {
+  flex: 1;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 11px 14px;
+  font-size: 15px;
+  font-family: inherit;
+  border: 2px solid #e5e7eb;
+  border-radius: 10px;
+  background-color: white;
+}
+
+/* purple glow when you click an input */
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+}
+
+textarea {
+  resize: vertical;
+}
+
+.error {
+  margin: 4px 0 0;
+  color: #dc2626;
+  font-size: 13px;
+}
+
+/* ---------- Buttons ---------- */
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.btn {
+  padding: 11px 22px;
+  font-size: 15px;
+  font-weight: bold;
+  font-family: inherit;
+  border: 2px solid #e5e7eb;
+  border-radius: 10px;
+  background-color: white;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn.primary {
+  color: white;
+  border-color: transparent;
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+}
+
+.btn.danger {
+  color: #dc2626;
+  border-color: #fecaca;
+  background-color: #fef2f2;
+}
+
+.btn.full {
+  width: 100%;
+}
+
+/* ---------- Empty states ---------- */
+.placeholder {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #6b7280;
+  text-align: center;
+}
+
+.placeholder-icon {
+  font-size: 70px;
+}
+
+.placeholder h2 {
+  margin: 10px 0 4px;
+  color: #1f2937;
+}
+
+.empty.small {
+  text-align: center;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+/* ---------- Phone screens: stack the panels ---------- */
+@media (max-width: 700px) {
+  .app {
+    flex-direction: column;
+    height: auto;
+    margin: 0;
+    border-radius: 0;
+  }
+
+  .left {
+    width: 100%;
+  }
+
+  .row {
+    flex-direction: column;
+    gap: 0;
+  }
+}
